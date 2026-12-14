@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — radar-3</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar <span class="ver">radar-3</span></h1>
+    <p class="sub">Which pre-token protocol is worth farming next — ranked by fitted expected launch value, not by TVL alone.</p>
+    <p class="meta">Snapshot <span id="asof"></span> · Source: <span id="src"></span> · Floor $50,000,000 TVL</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<nav class="tabs">
+  <button data-tab="board" class="active">Board</button>
+  <button data-tab="trading">Already trading</button>
+  <button data-tab="method">How the value is fitted</button>
+  <button data-tab="coverage">Coverage</button>
+</nav>
+
+<section id="tab-board" class="tab active">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search protocol or slug…" aria-label="Search">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <label class="chk"><input id="wl" type="checkbox"> Watchlist only</label>
+    <select id="sort" aria-label="Sort">
+      <option value="rank">Sort: rank</option>
+      <option value="value">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="odds">Sort: launch odds</option>
+      <option value="growth">Sort: 7-day growth</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+      <th class="num">Launch odds</th><th class="num">Implied value</th><th class="num">80% range</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click a row for the factor breakdown and the farm plan. “Records no token” means the snapshot’s record carries no token — never that the protocol has none.</p>
+  <div id="detail" class="detail" hidden></div>
+</section>
+
+<section id="tab-trading" class="tab">
+  <h2>Already trading — listed at the market’s own value</h2>
+  <p>These protocols record a token, so they are not ranked for launch. They are shown apart, at market cap, so the board never mixes a model’s claim with a market price.</p>
+  <table id="live">
+    <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th></tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<section id="tab-method" class="tab">
+  <h2>How the value is fitted</h2>
+  <div id="method"></div>
+</section>
+
+<section id="tab-coverage" class="tab">
+  <h2>Coverage — every protocol in the snapshot, placed</h2>
+  <div id="coverage"></div>
+</section>
+
+<footer>
+  <p>Model radar-3. Values are the entry’s own claims from the sealed snapshot; nothing here predicts whether or when a token is issued. Farm steps are generic DeFi actions with costed estimates, not financial advice.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
